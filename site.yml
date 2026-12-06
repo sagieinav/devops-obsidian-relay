@@ -1,4 +1,6 @@
 - name: Build the relay server
   hosts: relay
   become: true
-  roles: [base]
+  roles:
+    - base
+    - docker
