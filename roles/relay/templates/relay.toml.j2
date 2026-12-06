@@ -1,0 +1,35 @@
+[server]
+# MUST equal RELAY_AUDIENCE in .env exactly (control-plane's aud claim is checked
+# against this string byte-for-byte). On the default single-domain install this
+# is https://{DOMAIN_BASE}; if you put the relay on its own subdomain instead
+# (a supported layout, see docs/reverse-proxy.md), it's https://{RELAY_DOMAIN}
+# — either way, this must be the exact host your relay is actually served on.
+# If you leave RELAY_AUDIENCE unset, the control-plane derives the same value
+# from RELAY_PUBLIC_URL's host — see docs/configuration.md.
+url = "{{ relay_audience }}"
+host = "0.0.0.0"
+port = 8080
+
+[metrics]
+port = 9090
+
+[logging]
+level = "info"
+format = "pretty"
+
+# Auth keys from control plane
+# Get these values from: curl https://cp.YOUR_DOMAIN/keys/public
+# RELAY_PRIVATE_KEY must be set in .env before the control plane will start — it is
+# required, and no keypair is generated for you. The public half below is derived from
+# it, so it only changes when you change the private key.
+[[auth]]
+key_id = "relay_cp_dev"
+public_key = "{{ vault_relay_public_key }}"
+
+[store]
+type = "minio"
+bucket = "relay"
+endpoint = "http://minio:9000"
+access_key = "{{ minio_root_user }}"
+secret_key = "{{ vault_minio_root_password }}"
+prefix = ""

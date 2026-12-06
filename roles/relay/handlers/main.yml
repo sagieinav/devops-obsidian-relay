@@ -1,0 +1,5 @@
+- name: Restart relay server
+  community.docker.docker_compose_v2:
+    project_src: "{{ relay_dir }}/infra"
+    services: [relay-server]
+    state: restarted

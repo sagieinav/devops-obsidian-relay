@@ -1,0 +1,11 @@
+- name: Install Git
+  ansible.builtin.apt:
+    name: git
+    state: present
+
+- name: Clone Team Relay
+  ansible.builtin.git:
+    repo: https://github.com/entire-vc/evc-team-relay.git
+    dest: "{{ relay_dir }}"
+    version: "{{ relay_tag }}"
+    force: false

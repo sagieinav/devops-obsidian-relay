@@ -1,0 +1,18 @@
+- name: Write .env
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ relay_dir }}/infra/.env"
+    owner: root
+    group: root
+    mode: "0600"
+  diff: false
+
+- name: Write relay.toml
+  ansible.builtin.template:
+    src: relay.toml.j2
+    dest: "{{ relay_dir }}/infra/relay/relay.toml"
+    owner: root
+    group: root
+    mode: "0600"
+  notify: Restart relay server
+  diff: false

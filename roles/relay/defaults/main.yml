@@ -1,0 +1,6 @@
+relay_tag: "v{{ relay_image_version }}"
+relay_dir: /opt/evc-team-relay
+relay_marker: "/opt/.relay-images-{{ relay_image_version }}.pulled"
+minio_root_user: relay
+relay_audience: "https://{{ relay_domain }}"
+control_plane_public_url: "https://cp.{{ relay_domain }}"

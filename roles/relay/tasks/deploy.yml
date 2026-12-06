@@ -1,0 +1,11 @@
+- name: Pull published images
+  ansible.builtin.shell:
+    cmd: bash scripts/pull-published-images.sh {{ relay_image_version }} && touch {{ relay_marker }}
+    chdir: "{{ relay_dir }}"
+    creates: "{{ relay_marker }}"
+
+- name: Start the stack
+  community.docker.docker_compose_v2:
+    project_src: "{{ relay_dir }}/infra"
+    state: present
+    pull: missing

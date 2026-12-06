@@ -1,0 +1,27 @@
+- name: Wait for /health
+  ansible.builtin.uri:
+    url: "{{ control_plane_public_url }}/health"
+  register: health
+  until: health.status == 200
+  retries: 30
+  delay: 10
+  delegate_to: localhost
+  become: false
+
+- name: Inspect the running control plane
+  ansible.builtin.shell:
+    cmd: docker inspect $(docker compose ps -q control-plane)
+    chdir: "{{ relay_dir }}/infra"
+  register: running
+  changed_when: false
+
+- name: Inspect the pulled image
+  ansible.builtin.command:
+    cmd: docker image inspect ghcr.io/entire-vc/evc-team-relay/control-plane:{{ relay_image_version }}
+  register: pulled
+  changed_when: false
+
+- name: Check the running version
+  ansible.builtin.assert:
+    that: (running.stdout | from_json)[0].Image == (pulled.stdout | from_json)[0].Id
+    fail_msg: control-plane is not running image {{ relay_image_version }}

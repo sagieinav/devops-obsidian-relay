@@ -1,0 +1,11 @@
+- name: Install
+  ansible.builtin.import_tasks: install.yml
+
+- name: Config
+  ansible.builtin.import_tasks: config.yml
+
+- name: Deploy
+  ansible.builtin.import_tasks: deploy.yml
+
+- name: Verify
+  ansible.builtin.import_tasks: verify.yml

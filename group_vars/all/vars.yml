@@ -1,7 +1,2 @@
 relay_domain: sagi-obs-relay.duckdns.org
-relag_tag: v1.13.11
 relay_image_version: "1.13.11"
-relay_dir: /opt/evc-team-relay
-relay_audience: "https://{{ relay_domain }}"
-control_plane_public_url: "https://cp.{{ relay_domain }}"
-minio_root_user: relay
