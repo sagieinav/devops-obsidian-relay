@@ -1,0 +1,7 @@
+// {{ ansible_managed }}
+
+// refresh the package list daily
+APT::Periodic::Update-Package-Lists "1";
+
+// install security updates daily
+APT::Periodic::Unattended-Upgrade "1";

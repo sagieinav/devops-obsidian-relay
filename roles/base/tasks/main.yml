@@ -1,0 +1,8 @@
+- name: Firewall
+  ansible.builtin.import_tasks: firewall.yml
+
+- name: SSH
+  ansible.builtin.import_tasks: ssh.yml
+
+- name: Upgrades
+  ansible.builtin.import_tasks: upgrades.yml

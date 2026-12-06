@@ -1,0 +1,23 @@
+# Vault design docs (symlink to the Obsidian project folder)
+_doc
+
+# Secrets: never commit
+.env
+*.env
+!*.env.example
+*.pem
+*.key
+.vault_pass*
+inventory/*.local.*
+
+# Ansible
+*.retry
+.ansible/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code personal settings (local plugin scope)
+.claude/settings.local.json
